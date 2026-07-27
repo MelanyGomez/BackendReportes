@@ -51,9 +51,9 @@ public class PdfReportService {
             document.add(new Paragraph("RESUMEN EJECUTIVO", section));
             document.add(new Paragraph(" "));
             document.add(new Paragraph("Total: "+total));
-            document.add(new Paragraph("High"+high));
-            document.add(new Paragraph("Medium"+medium));
-            document.add(new Paragraph("Low"+low));
+            document.add(new Paragraph("High: "+high));
+            document.add(new Paragraph("Medium: "+medium));
+            document.add(new Paragraph("Low: "+low));
             document.add(new Paragraph(" "));
             document.add(new Paragraph("Incidentes por ubicacion", section));
             document.add(new Paragraph(" "));

@@ -28,7 +28,7 @@ public class JwtService {
         );
     }
 
-    public String generateToken(String email, String role) {
+    public String generateAccessToken(String email, String role) {
         Map<String, Object> claims = new HashMap<>();
         claims.put("role", role);
 
@@ -39,7 +39,7 @@ public class JwtService {
                 .setExpiration(
                         new Date(
                                 System.currentTimeMillis()
-                                        + 1000L * 60 * 60 * 24
+                                        + 1000L * 60 * 15
                         )
                 )
                 .signWith(
@@ -47,6 +47,23 @@ public class JwtService {
                         SignatureAlgorithm.HS256
                 )
                 .compact();
+    }
+    public String generateRefreshToken(String email){
+        return Jwts.builder()
+                .setSubject(email)
+                .setIssuedAt(new Date())
+                .setExpiration(
+                        new Date(
+                                System.currentTimeMillis()
+                                        + 1000L * 60 * 60 * 24 * 7
+                        )
+                )
+                .signWith(
+                        getSigningKey(),
+                        SignatureAlgorithm.HS256
+                )
+                .compact();
+
     }
     public String extractUsername(String token){
         Claims claims = Jwts.parser()
@@ -78,6 +95,13 @@ public class JwtService {
                 .getBody();
         return claims.get("role", String.class);
     }
+//    public String generateNewAccessToken(String refreshToken){
+//        String email = extractUsername(refreshToken);
+//        return generateAccessToken(
+//                email,
+//                extractRoleFromDatabase(email)
+//        );
+//    }
 }
 
 //import io.jsonwebtoken.Jwts;

@@ -1,5 +1,7 @@
 package com.incidentreport.incident_report.controller;
 
+import com.incidentreport.incident_report.dto.LoginResponseDTO;
+import com.incidentreport.incident_report.dto.RefreshTokenRequestDTO;
 import com.incidentreport.incident_report.dto.UpdateRoleDTO;
 import com.incidentreport.incident_report.dto.UserResponseDTO;
 import com.incidentreport.incident_report.service.UserService;
@@ -36,5 +38,12 @@ public class UserController {
     @DeleteMapping("/{id}")
     public void deleteUser(@PathVariable Long id){
         service.deleteUser(id);
+    }
+
+    @PostMapping("/refresh")
+    public LoginResponseDTO refreshToken(
+            @RequestBody
+            RefreshTokenRequestDTO dto){
+        return service.refreshToken(dto);
     }
 }

@@ -52,4 +52,19 @@ public class GlobalExceptionHandler {
                 HttpStatus.FORBIDDEN.value(), "No tienes los permisos para realizar esta accion");
         return new ResponseEntity<>(error, HttpStatus.FORBIDDEN);
     }
+    //Error 500
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<ApiError> handleGeneral(
+            Exception ex
+    ){
+        ApiError error = new ApiError(
+                false,
+                HttpStatus.INTERNAL_SERVER_ERROR.value(),
+                ex.getMessage()
+        );
+        return new ResponseEntity<>(
+                error,
+                HttpStatus.INTERNAL_SERVER_ERROR
+        );
+    }
 }

@@ -2,7 +2,8 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/incident-report.iml" filepath="$PROJECT_DIR$/.idea/incident-report.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/BackendReportes.iml" filepath="$PROJECT_DIR$/.idea/BackendReportes.iml" />
+      <module fileurl="file://$PROJECT_DIR$/incident-report/incident-report.iml" filepath="$PROJECT_DIR$/incident-report/incident-report.iml" />
     </modules>
   </component>
 </project>
